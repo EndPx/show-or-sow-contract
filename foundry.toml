@@ -1,11 +1,18 @@
 [profile.default]
-src = "src"
-out = "out"
+src  = "src"
+out  = "out"
 libs = ["lib"]
 
 remappings = [
-    "@openzeppelin-contracts=lib/openzeppelin-contracts/",
-    "@=src/",
+    "@openzeppelin-contracts/=lib/openzeppelin-contracts/",
+    "@/=src/",
 ]
 
-# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
+[rpc_endpoints]
+hederaTestnet = "${HEDERA_TESTNET_RPC}"
+hederaMainnet = "https://mainnet.hashio.io/api"
+
+[etherscan]
+# Hedera uses HashScan — no API key required for source verification
+# https://hashscan.io/testnet/contract/<address>
+hederaTestnet = { key = "no-key", url = "https://server-verify.hashscan.io" }
